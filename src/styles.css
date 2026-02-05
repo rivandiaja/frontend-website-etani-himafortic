@@ -1,3 +1,38 @@
 /* You can add global styles to this file, and also import other style files */
-
 @import "tailwindcss";
+
+:root {
+  --primary-green: #2ecc71;
+  --dark-green: #27ae60;
+  --primary-blue: #3498db;
+  --dark-blue: #2980b9;
+  --text-dark: #2c3e50;
+  --text-light: #ecf0f1;
+  --white: #ffffff;
+  --bg-light: #f9fbfd;
+  --card-shadow: 0 10px 20px rgba(0, 0, 0, 0.05);
+  --transition: all 0.3s ease;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  color: var(--text-dark);
+  background-color: var(--bg-light);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+ul {
+  list-style: none;
+}
