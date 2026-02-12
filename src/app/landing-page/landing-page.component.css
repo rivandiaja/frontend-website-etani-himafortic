@@ -208,7 +208,7 @@
 .sensor-item .sensor-label {
   display: block;
   font-size: 0.8rem;
-  color: #95a5a6;
+  color: #7ee0c0;
 }
 
 .sensor-item .sensor-value {
@@ -567,6 +567,66 @@
   }
 }
 
+/* Demo Section */
+.demo-section {
+  padding: 4rem 1rem;
+  background: #fdfdfd;
+}
+
+.video-grid {
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+  flex-wrap: wrap;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.video-card {
+  width: 100%;
+  max-width: 600px;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05); /* Softer shadow */
+  overflow: hidden;
+  transition: transform 0.3s ease;
+}
+
+.video-card:hover {
+  transform: translateY(-5px);
+}
+
+.video-wrapper {
+  position: relative;
+  padding-bottom: 56.25%; /* 16:9 Aspect Ratio */
+  background: #000;
+}
+
+.video-wrapper video {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.video-info {
+  padding: 1.5rem;
+}
+
+.video-info h4 {
+  margin: 0 0 0.5rem 0;
+  color: #2c3e50;
+  font-size: 1.25rem;
+}
+
+.video-info p {
+  margin: 0;
+  color: #7f8c8d;
+  font-size: 0.95rem;
+}
+
 /* Testimonials */
 .testimonials-section {
   padding: 100px 0;
@@ -793,13 +853,142 @@ footer {
   font-size: 0.9rem;
 }
 
+/* Gallery Section */
+.gallery-section {
+  padding: 100px 0;
+  background: #fff;
+}
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 20px;
+}
+
+.gallery-item {
+  position: relative;
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow: var(--card-shadow);
+  cursor: pointer;
+  aspect-ratio: 4/3;
+}
+
+.gallery-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.gallery-item:hover img {
+  transform: scale(1.1);
+}
+
+.gallery-overlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+  padding: 20px;
+  color: white;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: all 0.3s ease;
+}
+
+.gallery-item:hover .gallery-overlay {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.gallery-overlay h4 {
+  margin-bottom: 5px;
+  font-size: 1.1rem;
+}
+
+.gallery-overlay p {
+  font-size: 0.9rem;
+  opacity: 0.9;
+}
+
+/* Responsive */
 /* Responsive */
 @media (max-width: 768px) {
-  .nav-links {
-    display: none;
+  /* Navbar */
+  .nav-container {
+    padding: 0px 20px;
+    position: relative;
   }
+
+  .nav-links {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    background: rgba(255, 255, 255, 0.98);
+    backdrop-filter: blur(10px);
+    flex-direction: column;
+    align-items: stretch; /* Full width items */
+    padding: 10px 0;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+    transform: translateY(-150%);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    z-index: 999;
+    border-top: 1px solid rgba(0,0,0,0.05);
+  }
+
+  .nav-links.active {
+    transform: translateY(0);
+    opacity: 1;
+  }
+
+  .nav-links li {
+    margin: 0;
+    width: 100%;
+    text-align: left;
+    border-bottom: 1px solid rgba(0,0,0,0.03);
+  }
+
+  .nav-links li:last-child {
+    border-bottom: none;
+    padding: 15px 20px;
+  }
+  
+  .nav-links li a {
+      display: block;
+      padding: 15px 25px;
+      color: var(--text-dark);
+      font-weight: 500;
+  }
+
+  .nav-links li a:hover {
+      background: rgba(46, 204, 113, 0.05);
+      color: var(--primary-green);
+      padding-left: 30px; /* Slight movement effect */
+  }
+
+  .nav-links .btn-primary.small {
+    width: 100%;
+    text-align: center;
+    margin: 0;
+    border-radius: 8px; /* More modern than pill for full width context */
+    display: block;
+    box-shadow: none;
+  }
+
   .menu-toggle {
     display: block;
+    color: var(--text-dark);
+    font-size: 1.8rem;
+    cursor: pointer;
+  }
+
+  /* Hero */
+  .hero {
+    padding-top: 100px;
+    padding-bottom: 50px;
   }
 
   .hero-container {
@@ -807,40 +996,187 @@ footer {
     text-align: center;
   }
 
+  .hero-content {
+    margin-bottom: 40px;
+  }
+
   .hero h1 {
-    font-size: 2.5rem;
+    font-size: 2.2rem;
   }
 
-  .hero-image {
-    margin-top: 50px;
+  .sensor-widget-hero {
+    justify-content: center;
+    width: 100%;
+    box-sizing: border-box;
   }
 
+  /* Greenhouse Art Scale */
+  .greenhouse-illustration {
+    width: 100%;
+    max-width: 350px;
+    height: 250px;
+    margin: 0 auto;
+  }
+
+  /* Sections */
+  .problem-section,
+  .solution-section,
+  .features-section,
+  .tech-section,
+  .demo-section,
+  .testimonials-section,
+  .timeline-section,
+  .gallery-section,
+  .cta-section {
+    padding: 50px 0;
+  }
+
+  .section-title h2 {
+    font-size: 2rem;
+  }
+
+  /* Flexible Grids */
+  .grid-3,
+  .gallery-grid,
+  .video-grid {
+    grid-template-columns: 1fr;
+  }
+
+  /* Solution Split */
   .split-layout {
     flex-direction: column;
+    gap: 30px;
+  }
+  
+  .split-layout .image-box {
+      order: -1; /* Image on top */
   }
 
+  /* Tech Section */
   .tech-wrapper {
     flex-direction: column-reverse;
   }
+  
+  .tech-text h2 {
+      font-size: 2rem;
+  }
 
+  /* Timeline */
   .timeline::after {
     left: 31px;
   }
+  
   .timeline-item {
     width: 100%;
     padding-left: 70px;
     padding-right: 25px;
+    margin-bottom: 20px;
   }
+  
   .timeline-item::after {
     left: 15px;
   }
+  
   .left::after,
   .right::after {
     left: 15px;
   }
+  
   .right {
     left: 0%;
   }
+
+  .left::before,
+  .right::before {
+    left: 60px;
+    border: medium solid white;
+    border-width: 10px 10px 10px 0;
+    border-color: transparent white transparent transparent;
+  }
+  
+  /* Footer */
+  .footer-content {
+      flex-direction: column;
+      text-align: center;
+      gap: 30px;
+  }
+  
+  .social-links {
+      justify-content: center;
+      margin-top: 15px;
+      display: flex;
+  }
+}
+
+/* Scroll Animation Classes */
+.reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.8s ease;
+}
+
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Gallery Section */
+.gallery-section {
+  background-color: #f9f9f9;
+  padding: 4rem 0;
+}
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1.5rem;
+  margin-top: 2rem;
+}
+
+.gallery-card {
+  position: relative;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+  aspect-ratio: 4/3;
+  transition: transform 0.3s ease;
+}
+
+.gallery-card:hover {
+  transform: translateY(-5px);
+}
+
+.gallery-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.gallery-overlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+  color: white;
+  padding: 1.5rem;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.gallery-card:hover .gallery-overlay {
+  opacity: 1;
+}
+
+.gallery-overlay h4 {
+  margin: 0;
+  font-size: 1.1rem;
+}
+
+.gallery-overlay p {
+  margin: 0.5rem 0 0;
+  font-size: 0.9rem;
+  opacity: 0.9;
 }
 
 /* Scroll Animation Classes */

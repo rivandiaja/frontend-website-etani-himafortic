@@ -7,6 +7,7 @@
       <li><a (click)="scrollTo('fitur')">Fitur</a></li>
       <li><a (click)="scrollTo('teknologi')">Teknologi</a></li>
       <li><a (click)="scrollTo('implementasi')">Implementasi</a></li>
+      <li><a (click)="scrollTo('gallery')" *ngIf="galleryItems.length > 0">Galeri</a></li>
       <li><a (click)="scrollTo('kontak')" class="btn-primary small">Gabung Sekarang</a></li>
     </ul>
     <div class="menu-toggle" (click)="toggleMenu()">
@@ -249,6 +250,34 @@
   </div>
 </section>
 
+<!-- Demo Video Section -->
+<section id="demo" class="demo-section" *ngIf="demoVideos.length > 0">
+  <div class="container">
+    <div class="section-title text-center">
+      <h2>Demo Sistem</h2>
+      <p>Lihat bagaimana sistem kami bekerja secara langsung.</p>
+    </div>
+    <div class="video-grid">
+      <div class="video-card" *ngFor="let video of demoVideos">
+        <div class="video-wrapper">
+          <video
+            [src]="getMediaUrl(video.media_url)"
+            controls
+            preload="metadata"
+            poster="assets/video-placeholder.png"
+          >
+            Browser Anda tidak mendukung tag video.
+          </video>
+        </div>
+        <div class="video-info">
+          <h4>{{ video.title }}</h4>
+          <p>{{ video.caption }}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- Testimonials Section -->
 <section class="testimonials-section">
   <div class="container">
@@ -256,35 +285,54 @@
       <h2>Kata Mereka</h2>
     </div>
     <div class="testimonial-grid">
-      <div class="t-card">
+      <div class="t-card" *ngFor="let item of testimonials">
         <div class="quote-icon"><i class="fas fa-quote-left"></i></div>
-        <p>
-          "Sejak menggunakan sistem monitoring ini, saya tidak perlu lagi bolak-balik ke lahan hanya
-          untuk mengecek kelembaban. Sangat membantu!"
-        </p>
+        <p>"{{ item.quote }}"</p>
         <div class="t-author">
-          <div class="avatar-circle">BS</div>
+          <div class="avatar-circle">
+            {{
+              item.avatar_url && item.avatar_url.length <= 3
+                ? item.avatar_url
+                : item.author_name.charAt(0)
+            }}
+          </div>
           <div>
-            <h5>Bpk. Sutrisno</h5>
-            <span>Ketua Kelompok Tani Makmur</span>
+            <h5>{{ item.author_name }}</h5>
+            <span>{{ item.author_role }}</span>
           </div>
         </div>
       </div>
-      <div class="t-card">
-        <div class="quote-icon"><i class="fas fa-quote-left"></i></div>
-        <p>
-          "Inovasi HIMAFORTIC ini tepat guna. Teknologinya canggih tapi mudah digunakan oleh warga
-          desa kami."
-        </p>
-        <div class="t-author">
-          <div class="avatar-circle">AD</div>
-          <div>
-            <h5>Ahmad Dani</h5>
-            <span>Penyuluh Pertanian</span>
-          </div>
+      <div class="t-card" *ngIf="testimonials.length === 0">
+        <p class="text-center">Belum ada testimoni yang ditampilkan.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Gallery Section -->
+<section id="gallery" class="gallery-section">
+  <div class="container">
+    <div class="section-title text-center">
+      <h2>Galeri Kegiatan</h2>
+      <p>Dokumentasi aktivitas terbaru kami.</p>
+    </div>
+
+    <div class="gallery-grid" *ngIf="galleryItems.length > 0; else noGallery">
+      <div class="gallery-item" *ngFor="let item of galleryItems">
+        <img [src]="getMediaUrl(item.media_url)" [alt]="item.title" loading="lazy" />
+        <div class="gallery-overlay">
+          <h4>{{ item.title }}</h4>
+          <p>{{ item.caption }}</p>
         </div>
       </div>
     </div>
+
+    <ng-template #noGallery>
+      <div class="text-center">
+        <p>Belum ada foto kegiatan yang diunggah.</p>
+        <p class="text-muted"><small>(Data diambil dari backend)</small></p>
+      </div>
+    </ng-template>
   </div>
 </section>
 
